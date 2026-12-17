@@ -174,7 +174,7 @@ function setupTestingLibrary(string $testingLibrary): void
             "test:cov": "vendor/bin/phpunit --coverage"',
             ':plugins_testing,' => '', // Nous devons également supprimer la virgule ici, car il n'y a rien à ajouter
         ]);
-    } elseif ($testingLibrary === 'kahlan') {
+    } elseif ($testingLibrary === 'spec' || $testingLibrary === 'kahlan') {
         unlink(__DIR__.'/tests/ExampleTestPest.php');
         unlink(__DIR__.'/tests/ExampleTestPhpunit.php');
         unlink(__DIR__.'/tests/ArchTest.php');
@@ -185,13 +185,13 @@ function setupTestingLibrary(string $testingLibrary): void
 
         rename(
             from: __DIR__.'/tests/ExampleTestKahlan.php',
-            to: __DIR__.'/tests/ExampleSpec.php'
+            to: __DIR__.'/tests/Example.spec.php'
         );
         rename(
             from: __DIR__.'/tests',
             to: __DIR__.'/spec'
         );
-        file_put_contents(__DIR__.'/spec/bootstrap.php', "<?php \n");
+        file_put_contents(__DIR__.'/spec/bootstrap.php', "<?php\n");
 
         rename(
             from: __DIR__.'/.github/workflows/run-tests-kahlan.yml',
@@ -199,11 +199,11 @@ function setupTestingLibrary(string $testingLibrary): void
         );
 
         replace_in_file(__DIR__.'/composer.json', [
-            ':require_dev_testing' => '"kahlan/kahlan": "^6.0"',
-            ':scripts_testing' => '"test": "vendor/bin/kahlan",
+            ':require_dev_testing' => '"blitz-php/spec": "^1.0"',
+            ':scripts_testing' => '"test": "vendor/bin/spec",
 			"test:cov": [
 				"Composer\\Config::disableProcessTimeout",
-				"vendor/bin/kahlan --coverage=4 --reporter=verbose --clover=clover.xml"
+				"vendor/bin/spec --coverage=4 --reporter=verbose --clover=clover.xml"
 			]',
             ':plugins_testing,' => '', // Nous devons également supprimer la virgule ici, car il n'y a rien à ajouter
         ]);
@@ -278,8 +278,8 @@ $description = ask('Description du package', "Ceci est mon package {$packageSlug
 
 $testingLibrary = askWithOptions(
     'Quelle bibliothèque de tests souhaitez-vous utiliser?',
-    ['kahlan', 'pest', 'phpunit'],
-    'kahlan',
+    ['spec', 'pest', 'phpunit'],
+    'spec',
 );
 
 $codeStyleLibrary = askWithOptions(
